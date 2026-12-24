@@ -14,11 +14,13 @@ Feito e conferido no Playwright (1440x900 e 390x844):
 
 ## Prévia NO AR (24/12/2026, 18h)
 https://eusoulucasholanda.github.io/grande-conquista-preview/ · repositório público `eusoulucasholanda/grande-conquista-preview` (main = código, gh-pages = `dist/`). Conferido em 390 e 1440: sem erro no console, sem imagem quebrada, sem rolagem lateral, noindex ativo.
-Atualizar a prévia na mão (enquanto o robô não roda): `npm run build`, depois em `dist/`: `touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -qm prévia && git push -f https://github.com/eusoulucasholanda/grande-conquista-preview.git gh-pages && rm -rf .git`.
+**Robô ligado (24/12, 18h50):** `.github/workflows/deploy.yml` roda a cada 6 horas e a cada push na `main`: copia os imóveis da Chave7, gera o site e publica (Pages em modo GitHub Actions; a branch `gh-pages` foi apagada). 1ª execução: 12 na vitrine, 2.524 no catálogo. Atualizar na hora: `gh workflow run deploy.yml -R eusoulucasholanda/grande-conquista-preview` ou só dar push na `main`. Antes de mexer no código, `git pull` (o robô faz commit dos imóveis).
+
+24/12: galeria corrigida, o card cabe sempre inteiro na tela (só a foto encolhe; medido em 9 tamanhos, de 360x640 a 1920x1080).
 
 ## Falta
 1. ~~Criar o repositório e publicar a prévia~~ feito em 24/12.
-2. **Robô de atualização a cada 6 horas** (`.github/workflows/deploy.yml`, pronto, fora do commit): o gh do Lucas não tem a permissão `workflow`. Lucas roda uma vez `gh auth refresh -s workflow` (abre o navegador), aí faz commit do workflow, troca o Pages pra "GitHub Actions" e apaga a branch `gh-pages`.
+2. ~~Robô de atualização a cada 6 horas~~ ligado em 24/12.
 3. Mandar o link pro Paulo.
 4. Quando o formulário do Paulo chegar: trocar os dados em `data/business.json` e os textos no `build.mjs` (lista em `docs/PENDING-CLIENT.md`).
 5. Depois: Lighthouse no celular, páginas próprias de bairro (só com conteúdo validado), seção de construtoras (quando autorizar), publicação na Hostinger.

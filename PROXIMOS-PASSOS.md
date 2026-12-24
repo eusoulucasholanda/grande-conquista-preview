@@ -12,9 +12,12 @@ Feito e conferido no Playwright (1440x900 e 390x844):
 - `docs/PENDING-CLIENT.md` (o que o Paulo precisa confirmar) e `README.md`.
 - 1º commit feito na branch `main` (sem o workflow).
 
+## Prévia NO AR (24/12/2026, 18h)
+https://eusoulucasholanda.github.io/grande-conquista-preview/ · repositório público `eusoulucasholanda/grande-conquista-preview` (main = código, gh-pages = `dist/`). Conferido em 390 e 1440: sem erro no console, sem imagem quebrada, sem rolagem lateral, noindex ativo.
+Atualizar a prévia na mão (enquanto o robô não roda): `npm run build`, depois em `dist/`: `touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -qm prévia && git push -f https://github.com/eusoulucasholanda/grande-conquista-preview.git gh-pages && rm -rf .git`.
+
 ## Falta
-1. **Criar o repositório público `grande-conquista-preview`** e publicar a prévia. Comando pronto (barrado pela checagem automática em 24/12, precisa do ok do Lucas na hora):
-   `gh repo create eusoulucasholanda/grande-conquista-preview --public --source . --remote origin --push`, depois subir `dist/` numa branch `gh-pages` e ligar o Pages nela.
+1. ~~Criar o repositório e publicar a prévia~~ feito em 24/12.
 2. **Robô de atualização a cada 6 horas** (`.github/workflows/deploy.yml`, pronto, fora do commit): o gh do Lucas não tem a permissão `workflow`. Lucas roda uma vez `gh auth refresh -s workflow` (abre o navegador), aí faz commit do workflow, troca o Pages pra "GitHub Actions" e apaga a branch `gh-pages`.
 3. Mandar o link pro Paulo.
 4. Quando o formulário do Paulo chegar: trocar os dados em `data/business.json` e os textos no `build.mjs` (lista em `docs/PENDING-CLIENT.md`).

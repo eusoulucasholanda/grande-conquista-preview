@@ -1,0 +1,22 @@
+{
+  "name": "grande-conquista-site",
+  "version": "1.0.0",
+  "description": "Site da Grande Conquista Negócios Imobiliários (Uberlândia)",
+  "main": "index.js",
+  "scripts": {
+    "sync": "node scripts/sync-chave7.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}

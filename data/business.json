@@ -1,0 +1,38 @@
+{
+  "nome": "Grande Conquista Negócios Imobiliários",
+  "nomeCurto": "Grande Conquista",
+  "razaoSocial": "G. Conquista Negócios Imobiliários LTDA",
+  "cnpj": "52.780.846/0001-95",
+  "creci": "PJ 8550",
+  "cidade": "Uberlândia",
+  "uf": "MG",
+  "endereco": {
+    "rua": "Rua Arthur Bernardes, 441",
+    "bairro": "Martins",
+    "cep": "38400-368"
+  },
+  "telefone": "(34) 99829-8918",
+  "whatsapp": "5534998298918",
+  "instagram": "https://www.instagram.com/grande.conquista.imob/",
+  "google": "https://share.google/ADS22O2zGz37yfgQ4",
+  "mapsBusca": "https://www.google.com/maps/search/?api=1&query=Grande+Conquista+Neg%C3%B3cios+Imobili%C3%A1rios+Rua+Arthur+Bernardes+441+Martins+Uberl%C3%A2ndia",
+  "mapsEmbed": "https://maps.google.com/maps?q=Rua%20Arthur%20Bernardes%2C%20441%2C%20Martins%2C%20Uberl%C3%A2ndia%20MG&z=16&output=embed",
+  "avaliacoes": { "nota": "5,0", "total": 22, "consultadoEm": "24/12/2026" },
+  "horario": null,
+  "siteUrl": "https://grandeconquista.com/",
+  "previewUrl": "https://eusoulucasholanda.github.io/grande-conquista-preview/",
+  "preview": true,
+  "catalogo": {
+    "base": "https://grandeconquista.com/grandeconquista",
+    "painel": "https://grandeconquista.com/admin",
+    "filtrosSuportados": ["tipo", "bairro", "quartos", "valorMin", "valorMax"]
+  },
+  "bairros": [
+    { "nome": "Jardim Holanda", "slug": "jardim-holanda" },
+    { "nome": "Santa Mônica", "slug": "santa-monica" },
+    { "nome": "São Jorge", "slug": "sao-jorge" },
+    { "nome": "Alto Umuarama", "slug": "alto-umuarama" },
+    { "nome": "Jardim Europa", "slug": "jardim-europa" },
+    { "nome": "Gávea", "slug": "gavea" }
+  ]
+}

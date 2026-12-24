@@ -381,6 +381,38 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 @media (max-height: 720px) and (min-width: 1024px) { .prop-media { aspect-ratio: 16 / 10; } .gallery-head .lead { display: none; } }
 @media (max-height: 700px) and (max-width: 1023px) { .prop-media { aspect-ratio: 16 / 10; } .prop-name { font-size: 22px; } }
 
+/* Galeria fixada: o card cabe sempre inteiro na tela. A seção tem a altura exata da tela,
+   o card ocupa o espaço que sobra e só a foto encolhe; as informações nunca são cortadas. */
+.js-horizontal .gallery-pin { height: 100vh; height: 100svh; min-height: 0; justify-content: center; padding-bottom: 20px; }
+.js-horizontal .gallery-viewport { flex: 0 1 600px; min-height: 0; display: flex; }
+.js-horizontal .gallery-track { height: 100%; align-items: center; }
+.js-horizontal .prop-card, .js-horizontal .gallery-end { height: 100%; max-height: 600px; }
+.js-horizontal .prop-media { aspect-ratio: auto; flex: 1 1 auto; min-height: 88px; }
+.js-horizontal .prop-body { flex: none; }
+.js-horizontal .gallery-foot { flex: none; }
+@media (max-width: 1023px) { .gallery-foot { padding-right: 84px; } }
+@media (min-width: 1024px) { .js-horizontal .gallery-pin { padding-bottom: 28px; } }
+/* Telas baixas (notebook com barra do navegador, celular pequeno): tudo um pouco mais justo */
+@media (max-height: 780px) {
+  .js-horizontal .gallery-pin { padding-top: calc(var(--header-h) + 4px); padding-bottom: 14px; }
+  .js-horizontal .gallery-head { margin-bottom: 14px; gap: 6px; }
+  .js-horizontal .gallery-head .h2 { font-size: clamp(26px, 3.2vw, 40px); }
+  .js-horizontal .prop-body { gap: 6px; padding: 12px 16px 10px; }
+  .js-horizontal .prop-where { font-size: 13px; }
+  .js-horizontal .prop-name { font-size: 21px; }
+  .js-horizontal .prop-price { font-size: 18px; }
+  .js-horizontal .prop-feats { font-size: 13px; }
+  .js-horizontal .prop-actions { padding-top: 2px; }
+  .js-horizontal .prop-actions .wa-link, .js-horizontal .prop-actions .link-arrow { min-height: 36px; }
+  .js-horizontal .gallery-end { padding: 22px 20px; gap: 14px; }
+  .js-horizontal .gallery-end .big { font-size: 48px; }
+  .js-horizontal .gallery-foot { margin-top: 14px; }
+}
+@media (max-height: 680px) and (max-width: 1023px) {
+  .js-horizontal .gallery-head .h2 { font-size: 24px; }
+  .js-horizontal .gallery-head .link-arrow { min-height: 32px; }
+}
+
 /* ---------- Bairros ---------- */
 .bairros-grid { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
 @media (min-width: 390px) { .bairros-grid { grid-template-columns: 1fr 1fr; } .bairro-card:first-child { grid-column: 1 / -1; } }

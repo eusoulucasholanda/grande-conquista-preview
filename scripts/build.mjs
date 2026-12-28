@@ -8,6 +8,8 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 import { criarBlog } from './blog.mjs';
 
+// Crédito da Uni no rodapé: desligado em 28/12/2026 (site dela fora do ar). Trocar para true quando voltar.
+const CREDITO_UNI = false;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const DIST = path.join(ROOT, 'dist');
 const biz = JSON.parse(await fs.readFile(path.join(ROOT, 'data/business.json'), 'utf8'));
@@ -495,7 +497,7 @@ function footer(pre) {
       <div><p>${esc(biz.razaoSocial)} · CNPJ ${biz.cnpj}</p><p>© ${ANO} Grande Conquista. Todos os direitos reservados.</p></div>
       <div class="row"><a href="${pre}politica-de-privacidade/">Política de Privacidade</a><a href="${pre}area-do-corretor/">Área do corretor</a></div>
     </div>
-    <p class="footer-credit">Site construído pela <a href="https://uniconsultorias.com.br/" ${ext}>@Uniconsultorias</a></p>
+    ${CREDITO_UNI ? `<p class="footer-credit">Site construído pela <a href="https://uniconsultorias.com.br/" ${ext}>@Uniconsultorias</a></p>` : ''}
   </div>
 </footer>
 <a class="wa-float" href="${wa(MSG.flutuante)}" ${ext} aria-label="Conversar com a Grande Conquista pelo WhatsApp" data-ev="whatsapp_click" data-sec="flutuante"><span class="tip" aria-hidden="true">Como podemos ajudar?</span>${ic('wa', 'icon-fill')}</a>

@@ -495,6 +495,7 @@ function footer(pre) {
       <div><p>${esc(biz.razaoSocial)} · CNPJ ${biz.cnpj}</p><p>© ${ANO} Grande Conquista. Todos os direitos reservados.</p></div>
       <div class="row"><a href="${pre}politica-de-privacidade/">Política de Privacidade</a><a href="${pre}area-do-corretor/">Área do corretor</a></div>
     </div>
+    <p class="footer-credit">Site construído pela <a href="https://uniconsultorias.com.br/" ${ext}>@Uniconsultorias</a></p>
   </div>
 </footer>
 <a class="wa-float" href="${wa(MSG.flutuante)}" ${ext} aria-label="Conversar com a Grande Conquista pelo WhatsApp" data-ev="whatsapp_click" data-sec="flutuante"><span class="tip" aria-hidden="true">Como podemos ajudar?</span>${ic('wa', 'icon-fill')}</a>

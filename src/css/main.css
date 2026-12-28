@@ -587,6 +587,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .footer-legal { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--color-dark-border); display: grid; gap: 8px; font-size: 13px; color: var(--color-text-inverse-muted); }
 .footer-legal a { color: var(--color-text-inverse); }
 .footer-legal .row { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer-credit { margin-top: 20px; font-size: 14px; text-align: center; color: var(--color-text-inverse-muted); }
+.footer-credit a { display: inline-block; padding: 10px 2px; font-weight: 700; text-decoration: none; color: #6FB1FF; }
+.footer-credit a:hover, .footer-credit a:focus-visible { text-decoration: underline; text-decoration-color: #6FB1FF; text-underline-offset: 4px; }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .footer-credit a { background: linear-gradient(90deg, #4F9BFF, #45DDF0 50%, #B08CFF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+}
 @media (min-width: 1024px) {
   .footer-grid { grid-template-columns: 4fr 2fr 2fr 3fr; }
   .footer-brand, .footer-contact { grid-column: auto; }

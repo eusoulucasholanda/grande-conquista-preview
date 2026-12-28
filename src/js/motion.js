@@ -107,7 +107,7 @@
     start: 'top 88%',
     once: true,
     onEnter: function (els) {
-      gsap.to(els, { autoAlpha: 1, y: 0, duration: DUR, stagger: STAG, ease: EASE, overwrite: true, clearProps: 'transform' });
+      gsap.to(els, { autoAlpha: 1, y: 0, duration: DUR, stagger: STAG, ease: EASE, overwrite: true });
     }
   });
   gsap.set('.reveal', { y: Y });
@@ -138,6 +138,35 @@
   gsap.utils.toArray('.referral-line, .owner-line').forEach(function (l) {
     gsap.fromTo(l, { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 0.9, ease: 'expo.inOut', scrollTrigger: { trigger: l, start: 'top 90%', once: true } });
   });
+
+  /* ---------- Blog: leitura, grifo e frases que acendem ---------- */
+  var readBar = document.querySelector('.read-bar span');
+  var artBody = document.querySelector('.art-body');
+  if (readBar && artBody) {
+    gsap.to(readBar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: artBody, start: 'top 60%', end: 'bottom bottom', scrub: 0.2 } });
+    gsap.utils.toArray('.hl').forEach(function (h) {
+      ST.create({ trigger: h, start: 'top 78%', once: true, onEnter: function () { h.classList.add('is-in'); } });
+    });
+    gsap.utils.toArray('[data-acende]').forEach(function (q) {
+      var words = q.textContent.trim().split(/\s+/);
+      q.textContent = '';
+      var spans = words.map(function (w, i) {
+        var s = document.createElement('span');
+        s.textContent = w;
+        if (i) q.appendChild(document.createTextNode(' '));
+        q.appendChild(s);
+        return s;
+      });
+      gsap.fromTo(spans, { opacity: 0.16 }, { opacity: 1, stagger: 0.5, ease: 'none', scrollTrigger: { trigger: q, start: 'top 82%', end: 'bottom 48%', scrub: 0.4 } });
+    });
+    var cover = document.querySelector('.art-cover img');
+    if (cover) gsap.fromTo(cover, { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.art-cover', start: 'top bottom', end: 'bottom top', scrub: true } });
+    var links = document.querySelectorAll('.art-toc a');
+    links.forEach(function (a) {
+      var sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (sec) ST.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', onToggle: function (self) { a.classList.toggle('is-on', self.isActive); } });
+    });
+  }
 
   /* ---------- Botões magnéticos (só o conteúdo interno se move) ---------- */
   if (fine) {

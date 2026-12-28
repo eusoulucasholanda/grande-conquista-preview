@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
+import { criarBlog } from './blog.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -420,9 +421,11 @@ function contactBlock(pre, { titleTag = 'h2' } = {}) {
 
 /* ---------------- moldura da página ---------------- */
 const NAV = [
-  ['comprar/', 'Comprar'], ['bairros/', 'Bairros'], ['anuncie-seu-imovel/', 'Anuncie seu imóvel'], ['financiamento/', 'Financiamento'], ['sobre/', 'Sobre'],
+  ['comprar/', 'Comprar'], ['bairros/', 'Bairros'], ['anuncie-seu-imovel/', 'Anuncie seu imóvel'], ['financiamento/', 'Financiamento'], ['sobre/', 'Sobre'], ['blog/', 'Blog'],
 ];
-let ASSET_V = {};
+// Versão dos arquivos no endereço (?v=): sem isso o navegador segura o CSS antigo
+const versao = async (f) => hash(await fs.readFile(path.join(ROOT, 'src', f)));
+const ASSET_V = { css: await versao('css/main.css'), main: await versao('js/main.js'), motion: await versao('js/motion.js') };
 
 function header(pre, current, home) {
   const nav = NAV.map(([href, label]) => `<li><a href="${pre}${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
@@ -478,6 +481,7 @@ function footer(pre) {
           <li><a href="${pre}bairros/">Bairros</a></li>
           <li><a href="${pre}anuncie-seu-imovel/">Anuncie seu imóvel</a></li>
           <li><a href="${pre}sobre/">Sobre</a></li>
+          <li><a href="${pre}blog/">Blog</a></li>
           <li><a href="${pre}#indicou-ganhou">Indicou, Ganhou</a></li>
           <li><a href="${pre}contato/">Contato</a></li>
         </ul>
@@ -513,7 +517,7 @@ const ENTITY = {
   sameAs: [biz.instagram, biz.google],
 };
 
-function page({ route, title, desc, body, current = '', noindex = false, ld = [], crumbs = null, home = false, abs = false }) {
+function page({ route, title, desc, body, current = '', noindex = false, ld = [], crumbs = null, home = false, abs = false, og = 'img/og.jpg', ogType = 'website' }) {
   const depth = route ? route.split('/').filter(Boolean).length : 0;
   const pre = abs ? BASE_PATH : '../'.repeat(depth);
   const url = BASE_URL + route;
@@ -531,13 +535,13 @@ function page({ route, title, desc, body, current = '', noindex = false, ld = []
 ${PREVIEW || noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#00050B">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="${esc(biz.nomeCurto)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE_URL}assets/img/og.jpg">
+<meta property="og:image" content="${BASE_URL}assets/${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -582,6 +586,12 @@ function pageHero(pre, { crumbs, h1, lead, ctas = '' }) {
 /* ---------------- páginas ---------------- */
 const hero = im.vitrine[0];
 const pages = [];
+const dims = {};
+for (const f of await fs.readdir(path.join(ROOT, 'public/img/blog'))) if (f.endsWith('-1600.webp')) {
+  const m = await sharp(path.join(ROOT, 'public/img/blog', f)).metadata();
+  dims[f.replace('-1600.webp', '')] = [m.width, m.height];
+}
+const blog = criarBlog({ esc, ic, ext, wa, cat, num, brl, im, selecao, nomeImovel, feats, MSG, CATALOG, TOTAL, BASE_URL, ENTITY, biz, dims });
 
 pages.push(page({
   route: '', home: true,
@@ -616,6 +626,7 @@ ${finBlock(pre)}
 ${referralBlock()}
 ${reviewsBlock()}
 ${aboutBlock(pre)}
+${blog.home(pre)}
 ${faqBlock()}
 ${contactBlock(pre)}`,
 }));
@@ -775,6 +786,19 @@ pages.push(page({
 </section>`,
 }));
 
+pages.push(page({
+  route: 'blog/', current: 'blog/',
+  title: 'Blog: Comprar, Financiar e Vender em Uberlândia | Grande Conquista',
+  desc: 'Guias da Grande Conquista para quem vai comprar, financiar ou vender um imóvel em Uberlândia.',
+  crumbs: [['Blog', 'blog/']],
+  body: (pre) => `${pageHero(pre, { crumbs: [['Blog', 'blog/']], h1: 'Leia antes de decidir.', lead: 'Guias curtos e diretos para quem vai comprar, financiar ou vender um imóvel em Uberlândia.' })}
+<section class="section bg-ivory" aria-label="Artigos"><div class="container">${blog.lista(pre)}</div></section>`,
+}));
+for (const p of blog.posts) pages.push(page({
+  route: p.route, current: 'blog/', title: `${p.seo} | Grande Conquista`, desc: p.desc,
+  crumbs: [['Blog', 'blog/'], [p.titulo, p.route]], ld: p.ld, og: `img/blog/${p.slug}-og.jpg`, ogType: 'article', body: p.body,
+}));
+
 const page404 = page({
   route: '404.html', abs: true, noindex: true,
   title: 'Página não encontrada | Grande Conquista',
@@ -812,11 +836,6 @@ async function main() {
   for (const [pkg, fam, w] of [['cormorant-garamond', 'cormorant-garamond', 500], ['cormorant-garamond', 'cormorant-garamond', 600], ['manrope', 'manrope', 400], ['manrope', 'manrope', 500], ['manrope', 'manrope', 600], ['manrope', 'manrope', 700]]) {
     await fs.copyFile(path.join(ROOT, `node_modules/@fontsource/${pkg}/files/${fam}-latin-${w}-normal.woff2`), path.join(A, 'fonts', `${fam}-${w}.woff2`));
   }
-  ASSET_V = {
-    css: hash(await fs.readFile(path.join(A, 'css/main.css'))),
-    main: hash(await fs.readFile(path.join(A, 'js/main.js'))),
-    motion: hash(await fs.readFile(path.join(A, 'js/motion.js'))),
-  };
 
   // Favicon: só a casinha do logo, em fundo preto
   const icon = await sharp(path.join(ROOT, 'public/img/marca/quadrado.png')).extract({ left: 153, top: 104, width: 96, height: 96 }).toBuffer();
@@ -838,8 +857,13 @@ async function main() {
     .composite([{ input: svg, left: 0, top: 0 }, { input: foto, left: 680, top: 40 }, { input: logo, left: 70, top: 150 }])
     .jpeg({ quality: 84 }).toFile(path.join(A, 'img/og.jpg'));
 
+  // Imagem de compartilhamento de cada artigo
+  for (const p of blog.posts) {
+    await sharp(path.join(ROOT, 'public/img/blog', p.capaArquivo + '-1600.webp')).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(A, 'img/blog', p.slug + '-og.jpg'));
+  }
+
   // Páginas
-  const routes = ['', 'comprar/', 'bairros/', 'anuncie-seu-imovel/', 'financiamento/', 'sobre/', 'contato/', 'politica-de-privacidade/', 'area-do-corretor/'];
+  const routes = ['', 'comprar/', 'bairros/', 'anuncie-seu-imovel/', 'financiamento/', 'sobre/', 'contato/', 'politica-de-privacidade/', 'area-do-corretor/', 'blog/', ...blog.posts.map((p) => p.route)];
   for (let i = 0; i < routes.length; i++) {
     const dir = path.join(DIST, routes[i]);
     await fs.mkdir(dir, { recursive: true });
@@ -869,6 +893,8 @@ async function main() {
 - [Financiamento](${BASE_URL}financiamento/)
 - [Sobre](${BASE_URL}sobre/)
 - [Contato](${BASE_URL}contato/)
+- [Blog](${BASE_URL}blog/)
+${blog.posts.map((p) => `- [${p.titulo}](${BASE_URL}${p.route})`).join('\n')}
 
 ## Links oficiais
 - [Catálogo de imóveis](${CATALOG})

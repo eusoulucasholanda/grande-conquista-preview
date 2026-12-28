@@ -2,6 +2,12 @@
 
 Retomar também por `G:\Meu Drive\02 - Profissional\Lucas Holanda\clientes\grande-conquista\RETOMAR.md` (decisões de Lucas) e `site/prompt-do-chatgpt.md` da mesma pasta (briefing completo).
 
+## Blog (28/12/2026)
+- Tudo em `scripts/blog.mjs`: artigo novo = um objeto em `POSTS`. Página, listagem, home, sitemap, llms.txt e imagem de compartilhamento saem sozinhos no `npm run build`.
+- Peças do texto: `frase` (acende ao rolar), `hl` (grifo dourado), `dica`, `figura`, `lista`, `chamada`, `imovel` (puxa do catálogo atual; se o preferido foi vendido, entra outro) e `bairros`.
+- Fotos em `public/img/blog/` (`-800.webp` e `-1600.webp`). Foto de fora só com licença livre e crédito em `FOTOS`; nunca foto solta do Google.
+- Corrigido no site todo: o bloco que entrava animado pulava 22 px no fim; o CSS e o JS agora mudam de versão no endereço a cada alteração.
+
 ## Estado em 24/12/2026 (noite, 2ª sessão): site pronto, falta publicar
 
 Feito e conferido no Playwright (1440x900 e 390x844):

@@ -34,3 +34,9 @@ Quando o formulário chegar, trocar em `data/business.json` (dados da empresa) o
 - [ ] Subdomínio do catálogo (ex.: imoveis.grandeconquista.com) com a Chave7
 - [ ] Backup do site atual, mapa de URLs antigas e redirecionamentos 301
 - [ ] Trocar `preview` para `false` em `business.json` (tira o noindex e o selo "Prévia")
+
+## Blog (3 primeiros artigos, 28/12/2026)
+- [ ] Ler e aprovar os 3 artigos
+- [ ] Duas frases sobre cada um dos 6 bairros, para enriquecer o artigo de bairros
+- [ ] Como a imobiliária ajuda no financiamento e como conduz a venda (hoje os textos só trazem o que é geral do mercado)
+- [ ] Escolher os próximos temas
